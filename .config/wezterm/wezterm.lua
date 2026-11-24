@@ -15,7 +15,7 @@ return {
   scrollback_lines = 3500,
 
   -- colorschemes
-  color_scheme = 'Tokyo Night',
+  color_scheme = 'Kanagawa Dragon (Gogh)',
 
   -- font
   font_size = 11,

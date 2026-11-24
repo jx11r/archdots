@@ -31,7 +31,8 @@ awful.screen.connect_for_each_screen(function(s)
     filter = awful.widget.taglist.filter.all,
     buttons = bindings.taglist_buttons,
     font = beautiful.fonts.text(15),
-    inactive = palette.gray,
+    inactive = palette.fg_dim,
+    spacing = 10,
     colors = tags.colors,
   })
 
@@ -40,7 +41,7 @@ awful.screen.connect_for_each_screen(function(s)
     filter = awful.widget.tasklist.filter.currenttags,
     buttons = bindings.tasklist_buttons,
     style = {
-      fg_normal = palette.gray,
+      fg_normal = palette.fg_dim,
       fg_focus = palette.fg,
     },
   })
@@ -48,22 +49,15 @@ awful.screen.connect_for_each_screen(function(s)
   s.mywibox = awful.wibar({
     position = "top",
     screen = s,
-    stretch = false,
     height = beautiful.dpi(20, s),
     border_width = 4,
     border_color = beautiful.bg_normal,
-    width = s.geometry.width - 28,
-  })
-
-  s.mywibox.y = 10
-  s.mywibox:struts({
-    top = beautiful.dpi(20, s) + 18,
   })
 
   s.mywibox:setup({
     widgets.setup(s),
-    left = 8,
-    right = 8,
+    left = 5,
+    right = 5,
     layout = wibox.container.margin,
   })
 end)
