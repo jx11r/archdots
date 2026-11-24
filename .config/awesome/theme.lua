@@ -22,7 +22,7 @@ local palette = {
 
 M.fonts = {
   text = function(size)
-    return string.format("%s %d", "Hasklug Nerd Font Mono", size)
+    return string.format("%s %d", "CommitMono Nerd Font Mono", size)
   end,
   icon = function(size)
     return string.format("%s %d", "Symbols Nerd Font Mono", size)

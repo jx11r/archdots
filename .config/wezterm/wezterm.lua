@@ -20,7 +20,7 @@ return {
   -- font
   font_size = 11,
   font = wezterm.font {
-    family = 'CaskaydiaCove NF',
+    family = 'CommitMono Nerd Font',
     stretch = 'Normal',
     weight = 'Regular',
   },
