@@ -32,6 +32,7 @@ playerctl
 # neovim
 fd
 luarocks
+neovim
 npm
 python-pip
 ripgrep
@@ -41,7 +42,6 @@ tree-sitter-cli
 bat
 btop
 eza
-neovim
 rsync
 starship
 wezterm
@@ -85,7 +85,6 @@ gpicview
 network-manager-applet
 pavucontrol
 rofi
-visual-studio-code-bin (aur)
 vlc
 wired (aur)
 xfce4-power-manager
