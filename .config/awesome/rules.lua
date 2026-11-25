@@ -53,6 +53,7 @@ awful.rules.rules = {
       name = {
         "Event Tester",
         "Media viewer",
+        "Network Connections",
         "Power Manager",
       },
       role = {
