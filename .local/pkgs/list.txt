@@ -84,7 +84,6 @@ gpicview
 network-manager-applet
 pavucontrol
 rofi
-vlc
 wired (aur)
 xfce4-power-manager
 
