@@ -12,7 +12,7 @@ return {
   enable_wayland = false,
   force_reverse_video_cursor = true,
   line_height = 1.0,
-  scrollback_lines = 3500,
+  scrollback_lines = 10000,
 
   -- colorschemes
   color_scheme = 'Kanagawa Dragon (Gogh)',
