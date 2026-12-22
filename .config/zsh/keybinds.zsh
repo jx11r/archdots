@@ -24,7 +24,12 @@ bindkey '^ ' autosuggest-accept                    # ctrl + space
 bindkey " " globalias
 
 # alt-space to make a normal space
-bindkey "^[ " magic-space
+normal-space() {
+  LBUFFER+=" "
+}
+zle -N normal-space
+
+bindkey "^[ " normal-space
 
 # normal space during searches
-bindkey -M isearch " " magic-space
+bindkey -M isearch " " self-insert

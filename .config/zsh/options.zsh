@@ -6,7 +6,6 @@ export PATH="$HOME/.local/share/nvim/mason/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 export EDITOR="nvim"
 export VISUAL="nvim"
-[[ -f "$HOME/.zenv" ]] && source "$HOME/.zenv"
 
 # bind gpg-agent to this TTY if gpg commands are used
 export GPG_TTY=$(tty)
@@ -20,24 +19,22 @@ SAVEHIST=10000
 ZLE_RPROMPT_INDENT=0
 
 # https://zsh.sourceforge.io/Doc/Release/Options.html
-_options=(
-  'AUTOCD'
-  'EXTENDED_HISTORY'
-  'HIST_EXPIRE_DUPS_FIRST'
-  'HIST_IGNORE_ALL_DUPS'
-  'HIST_IGNORE_DUPS'
-  'HIST_IGNORE_SPACE'
-  'HIST_REDUCE_BLANKS'
-  'HIST_SAVE_NO_DUPS'
-  'HIST_VERIFY'
-  'INC_APPEND_HISTORY'
-  'INTERACTIVE_COMMENTS'
-  'SHARE_HISTORY'
-)
-
-for option in "${_options[@]}"; do
-  setopt $option
-done; unset _options
+setopt \
+  AUTOCD \
+  AUTO_PUSHD \
+  EXTENDED_GLOB \
+  EXTENDED_HISTORY \
+  HIST_FIND_NO_DUPS \
+  HIST_IGNORE_ALL_DUPS \
+  HIST_IGNORE_SPACE \
+  HIST_REDUCE_BLANKS \
+  HIST_SAVE_NO_DUPS \
+  INTERACTIVE_COMMENTS \
+  NO_BEEP \
+  NO_FLOW_CONTROL \
+  PUSHD_IGNORE_DUPS \
+  PUSHD_SILENT \
+  SHARE_HISTORY
 
 # plugins
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
