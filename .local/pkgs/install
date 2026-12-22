@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 reset="\033[0m"
 cyan="\033[1;36m"
@@ -6,13 +7,33 @@ red="\033[1;31m"
 sep="${cyan}::${reset}"
 line="${red} ->${reset}"
 
-mapfile -t packages < <(grep -v '^\s*#' list.txt | sed -E 's/\s*\(aur\)//' | sed '/^\s*$/d')
+is_laptop() {
+  compgen -G "/sys/class/power_supply/BAT*" > /dev/null
+}
+
+if (( EUID == 0 )); then
+  echo -e "${line} do not run this script as root" >&2
+  exit 1
+fi
+
+pkg_files=(list.txt)
+if is_laptop; then
+  echo -e "${sep} Laptop detected, including laptop.txt..."
+  pkg_files+=(laptop.txt)
+fi
+
+mapfile -t packages < <(grep -hv '^\s*#' "${pkg_files[@]}" | sed -E 's/\s*\(aur\)//' | sed '/^\s*$/d' | sort -u)
 valid_packages=()
 invalid_packages=()
 
+declare -A official_pkgs=()
+while IFS= read -r pkg; do
+  official_pkgs["$pkg"]=1
+done < <(pacman -Ssq)
+
 echo -e "${sep} Validating packages..."
 for pkg in "${packages[@]}"; do
-  if pacman -Si "$pkg" &>/dev/null || yay -Si "$pkg" &>/dev/null; then
+  if [[ -n "${official_pkgs[$pkg]+x}" ]] || yay -Si "$pkg" &>/dev/null; then
     valid_packages+=("$pkg")
   else
     invalid_packages+=("$pkg")
@@ -20,22 +41,26 @@ for pkg in "${packages[@]}"; do
 done
 
 echo " package validation complete"
-if [ ${#invalid_packages[@]} -gt 0 ]; then
+if (( ${#invalid_packages[@]} > 0 )); then
   echo -e "${line} the following packages are invalid and will not be installed:"
   printf '  - %s\n' "${invalid_packages[@]}"
   echo
 fi
 
+if (( ${#valid_packages[@]} == 0 )); then
+  echo -e "${line} no valid packages to install" >&2
+  exit 1
+fi
+
 echo -en "${sep} Proceed with installation? [y/n]: "
-read confirm
+read -r confirm
 if [[ "$confirm" =~ ^[Yy]$ ]]; then
-  chmod 700 ~/.gnupg
-  flags='--removemake --noconfirm'
-  yay -S "${valid_packages[@]}" $flags
+  flags=(--needed --removemake --noconfirm)
+  yay -Syu "${flags[@]}" "${valid_packages[@]}"
 
   echo -e "${sep} Running post-install setup..."
   touch /tmp/.pkgs_installed
-  ./setup.sh
+  ./.post-install
 else
   echo -e "${line} installation cancelled"
   exit 0

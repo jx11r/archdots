@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+reset="\033[0m"
+red="\033[1;31m"
+green="\033[1;32m"
+blue="\033[1;34m"
+error="${red}error:${reset}"
+
+is_laptop() {
+  compgen -G "/sys/class/power_supply/BAT*" > /dev/null
+}
+
+if [[ ! -f /tmp/.pkgs_installed ]]; then
+  echo -e "${error} ${green}install${reset} has not been executed"
+  exit 1
+fi
+
+PAM_FILE="/etc/pam.d/login"
+if ! grep -q "pam_gnome_keyring.so" "$PAM_FILE"; then
+  sudo cp --preserve=all "$PAM_FILE" "${PAM_FILE}.bk"
+  sudo sed -i '/^auth.*system-local-login/a auth       optional     pam_gnome_keyring.so' "$PAM_FILE"
+  sudo sed -i '/^session.*system-local-login/a session    optional     pam_gnome_keyring.so auto_start' "$PAM_FILE"
+  echo -e " ${blue}${PAM_FILE}${reset} updated"
+fi
+
+if is_laptop; then
+  TOUCHPAD_CONF="/etc/X11/xorg.conf.d/30-touchpad.conf"
+  echo -e " ${blue}${TOUCHPAD_CONF}${reset} created"
+  sudo mkdir -p /etc/X11/xorg.conf.d
+  sudo tee "$TOUCHPAD_CONF" > /dev/null << 'EOF'
+Section "InputClass"
+    Identifier "libinput touchpad catchall"
+    MatchIsTouchpad "on"
+    MatchDevicePath "/dev/input/event*"
+    Driver "libinput"
+
+    Option "Tapping" "on"
+    Option "TappingButtonMap" "lrm"
+    Option "ClickMethod" "clickfinger"
+    Option "NaturalScrolling" "true"
+EndSection
+EOF
+fi
+
+XRESOURCES="$HOME/.Xresources"
+if [[ ! -f "$XRESOURCES" ]]; then
+  echo "Xft.dpi: 96" > "$XRESOURCES"
+  echo -e " ${blue}${XRESOURCES}${reset} created"
+fi
+
+XINITRC_LOCAL="$HOME/.xinit.sh"
+if [[ ! -f "$XINITRC_LOCAL" ]]; then
+  cat << 'EOF' > "$XINITRC_LOCAL"
+# Machine-specific X11 settings
+setxkbmap us -variant altgr-intl
+
+# Dual monitor layout
+# xrandr --output DP-3 --primary --pos 0x0 --rotate normal
+# xrandr --output HDMI-1 --right-of DP-3 --rotate normal
+# xdotool mousemove 100 100
+EOF
+  echo -e " ${blue}${XINITRC_LOCAL}${reset} created"
+fi
+
+echo " enabling paccache.timer..."
+sudo systemctl enable --now paccache.timer
+
+echo " building bat cache..."
+bat cache --build
+
+echo " changing default shell to zsh..."
+sudo chsh -s /usr/bin/zsh "$USER"
+
+rm -f /tmp/.pkgs_installed
+echo " post-install setup completed"

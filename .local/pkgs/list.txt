@@ -4,14 +4,16 @@ gnome-keyring
 libnotify
 man-db
 man-pages
-ntp
+numlockx
 picom
+pipewire
 pipewire-alsa
 pipewire-pulse
 polkit-gnome
 reflector
 rtkit
 usbutils
+wireplumber
 xdg-desktop-portal-gtk
 xdg-utils
 xdotool
@@ -92,4 +94,5 @@ gnome-themes-extra
 lxappearance
 papirus-icon-theme
 qt5ct
+qt6ct
 xcursor-simp1e (aur)
