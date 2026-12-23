@@ -85,5 +85,5 @@ awful.rules.rules = {
   { rule = { class = "Brave-browser" }, properties = { tag = "q" } },
   { rule = { class = "discord" }, properties = { tag = "w" } },
   { rule = { class = "Telegram" }, properties = { tag = "w" } },
-  { rule = { class = "cider" }, properties = { tag = "r" } },
+  { rule = { class = "lyra" }, properties = { tag = "r" } },
 }
